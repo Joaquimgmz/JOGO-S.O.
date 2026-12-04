@@ -1,0 +1,34 @@
+/* VOICE: brincalhão, arcade dos anos 80, sem exageros
+   IDEA: um gabinete de fliperama vermelho com a tela no meio
+   PICTURE: o próprio jogo em canvas, grande, dentro da moldura
+   COLOUR and TYPE: vermelho de gabinete, creme do painel, tela escura; Press Start 2P + Rubik
+   LAYOUT: título curto em cima, gabinete centralizado, controles embaixo */
+:root{color-scheme:dark;--bg:#05070f;--ink:#e8f4f8;--cab:#c8372d;--cab2:#8f2119;--bezel:#f3e9d8;--screen:#0c1418}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:
+ radial-gradient(ellipse 60% 45% at 15% 20%,rgba(214,60,120,.28),transparent 70%),
+ radial-gradient(ellipse 55% 40% at 85% 75%,rgba(40,140,200,.30),transparent 70%),
+ radial-gradient(ellipse 40% 30% at 70% 15%,rgba(242,193,78,.12),transparent 70%),
+ radial-gradient(ellipse at 50% 50%,#0d1230,var(--bg) 75%);background-attachment:fixed;position:relative;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+h1{font:400 clamp(18px,4vw,28px)/1.2 "Press Start 2P",monospace;margin:8px 0 14px;color:#f2c14e;text-align:center;text-shadow:0 0 18px rgba(242,193,78,.55),3px 3px 0 var(--cab)}
+/* campo de estrelas em 2 camadas, piscando devagar */
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-repeat:repeat}
+body::before{background-image:
+ radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 140px 80px,#cfe0e6,transparent),
+ radial-gradient(1.5px 1.5px at 260px 160px,#fff,transparent),radial-gradient(1px 1px at 60px 220px,#9fb4c0,transparent),
+ radial-gradient(1px 1px at 330px 260px,#fff,transparent),radial-gradient(1.5px 1.5px at 190px 300px,#ffe9b0,transparent);
+ background-size:380px 340px;animation:pisca 4s ease-in-out infinite alternate}
+body::after{background-image:
+ radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(1px 1px at 400px 60px,#bfe9ff,transparent),
+ radial-gradient(2px 2px at 300px 380px,#fff,transparent),radial-gradient(1px 1px at 520px 250px,#fff,transparent);
+ background-size:600px 460px;animation:pisca 6s ease-in-out infinite alternate-reverse}
+@keyframes pisca{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+.cab{background:linear-gradient(var(--cab),var(--cab2));padding:14px;border-radius:18px;box-shadow:0 0 60px rgba(80,160,255,.18),0 18px 40px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.25);width:min(100%,520px)}
+.bezel{background:var(--bezel);padding:10px;border-radius:10px}
+canvas{display:block;width:100%;aspect-ratio:3/4;max-height:calc(100vh - 220px);margin:auto;background:var(--screen);border-radius:6px;image-rendering:pixelated;touch-action:none}
+.panel{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:12px;color:#fbeee0;font-size:14px}
+.panel b{font-family:"Press Start 2P",monospace;font-size:10px;font-weight:400;background:rgba(0,0,0,.25);padding:4px 6px;border-radius:4px;margin-right:4px}
+button{font:400 11px "Press Start 2P",monospace;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#f2c14e;color:#2a1a14;cursor:pointer;box-shadow:0 4px 0 #b8892a}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
